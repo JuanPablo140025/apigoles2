@@ -1,21 +1,24 @@
-// server.js
 const express = require("express");
 const app = express();
 const PORT = 3000;
 
-// Middleware para que el servidor entienda datos en formato JSON
+// Middleware para entender JSON
 app.use(express.json());
 
-// Ruta de bienvenida en la raíz
+// Ruta base
 app.get("/", (req, res) => {
-    res.send("¡Tu servidor de TarjetasAPI está funcionando correctamente!");
+  res.send("¡El servidor del Centro de Prensa está funcionando completamente!");
 });
 
-// Conectamos el router modular bajo el endpoint /tarjetas
+// CONEXIÓN DEL ROUTER DE GOLES
+const golesRouter = require("./routes/goles");
+app.use("/goles", golesRouter);
+
+// CONEXIÓN DEL ROUTER DE TARJETAS
 const tarjetasRouter = require("./routes/tarjetas");
 app.use("/tarjetas", tarjetasRouter);
 
-// Ponemos a escuchar el servidor
+// Levantar servidor
 app.listen(PORT, () => {
-    console.log(`Servidor corriendo con éxito en http://localhost:${PORT}`);
+  console.log(`GoalAPI corriendo con éxito en http://localhost:${PORT}`);
 });

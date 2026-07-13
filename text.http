@@ -1,20 +1,48 @@
-### Prueba 1: Obtener todas las tarjetas (GET)
-GET http://localhost:3000/tarjetas
+# TICKET 1 — Ver todos los goles
+GET http://localhost:3000/goles
 
 ###
 
-### Prueba 2: Obtener una tarjeta por su ID (GET)
-GET http://localhost:3000/tarjetas/2
-
-###
-
-### Prueba 3: Registrar una nueva tarjeta (POST)
-POST http://localhost:3000/tarjetas
+# TICKET 2 — Registrar un gol nuevo
+POST http://localhost:3000/goles
 Content-Type: application/json
 
 {
-  "jugador": "Neymar Jr",
-  "seleccion": "Brasil",
-  "tipo": "amarilla",
+  "id": 5,
+  "jugador": "Bellingham",
+  "seleccion": "Inglaterra",
   "minuto": 78
 }
+
+###
+
+# BONUS — Goles de una selección
+GET http://localhost:3000/goles/seleccion/Brasil
+
+###
+
+# TICKET 1 (hoy) — Corregir el minuto de un gol
+PUT http://localhost:3000/goles/2
+Content-Type: application/json
+
+{
+  "id": 2,
+  "jugador": "Mbappé",
+  "seleccion": "Francia",
+  "minuto": 39
+}
+
+###
+
+# TICKET 2 (hoy) — Anular un gol por VAR
+DELETE http://localhost:3000/goles/3
+
+###
+
+# 🔥 EXTRA 1 — Goles ordenados por minuto
+GET http://localhost:3000/goles/ordenados
+
+###
+
+# 🔥 EXTRA 2 — Estadísticas del partido
+GET http://localhost:3000/goles/estadisticas
